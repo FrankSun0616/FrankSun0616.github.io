@@ -1,8 +1,13 @@
-"Preprint Serif" (preprint-serif-roman.woff2, preprint-serif-italic.woff2) is a Modified
-Version of CMU Serif Roman and CMU Serif Italic 0.7.0 (Computer Modern Unicode fonts by
+"Preprint Serif" (preprint-serif-roman.woff2, preprint-serif-italic.woff2,
+preprint-serif-bold.woff2) is a Modified Version of CMU Serif Roman, Italic and Bold 0.7.0 (Computer Modern Unicode fonts by
 Andrey V. Panov, from the TeX fonts by Donald E. Knuth), taken from the "computer-modern"
 npm package and subset to Latin, Greek and punctuation for web use. It is renamed because
 "Computer Modern Unicode fonts" is a Reserved Font Name. Licensed under the SIL OFL 1.1 below.
+
+"Preprint Ell" (preprint-serif-ell.woff2) is a Modified Version of KaTeX_Main, reduced to the
+single letter U+2113. Copyright (c) 2009-2010, Design Science, Inc.; Copyright (c) 2014-2018
+Khan Academy; Reserved Font Name KaTeX_Main. It is renamed for the same reason, and is
+licensed under the same SIL OFL 1.1.
 
 Copyright (C) Authors of original metafont fonts:
 Donald Ervin Knuth (cm, concrete fonts)

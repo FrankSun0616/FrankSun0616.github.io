@@ -1,47 +1,43 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="display">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Haoxuan (Frank) Sun — Higgs physics &amp; machine learning · ATLAS · HKUST</title>
-    <meta name="description" content="Haoxuan (Frank) Sun is a Physics PhD candidate at HKUST and a member of the ATLAS Collaboration at CERN, working on H → ZZ* → 4ℓ measurements, SMEFT interpretations and deep-learning electron identification for Run 3 data.">
+    <title>Haoxuan (Frank) Sun, particle physicist on ATLAS</title>
+    <meta name="description" content="Haoxuan (Frank) Sun is a physics PhD candidate at HKUST and a member of the ATLAS Collaboration, working on Higgs boson decays to four leptons and on electron identification with neural networks.">
     <meta name="author" content="Haoxuan Sun">
-    <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#07080b">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#000000">
     <link rel="canonical" href="https://franksun0616.github.io/">
 
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="Haoxuan Sun">
-    <meta property="og:title" content="Haoxuan (Frank) Sun — Higgs physics &amp; machine learning">
-    <meta property="og:description" content="PhD candidate at HKUST · ATLAS Collaboration. H → ZZ* → 4ℓ, SMEFT, and deep-learning electron identification.">
+    <meta property="og:title" content="Haoxuan (Frank) Sun, particle physicist on ATLAS">
+    <meta property="og:description" content="Higgs boson decays to four leptons, simulated live in your browser.">
     <meta property="og:url" content="https://franksun0616.github.io/">
     <meta property="og:image" content="https://franksun0616.github.io/assets/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A simulated Higgs boson decay to two electrons and two muons inside a wireframe of the ATLAS detector">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="assets/fonts/preprint-serif-roman.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="assets/site.css">
 
     <script>
-        /* Runs before first paint: restore colour mode, enable JS-only styling,
-           and fall back to the static page if site.js never arrives. */
+        /* Before first paint: colour mode, and whether the scroll sequence can run.
+           If site.js never arrives, fall back to the static page. */
         (function () {
             var root = document.documentElement;
-            try {
-                var saved = localStorage.getItem("theme");
-                if (saved === "light") saved = "paper";
-                if (saved === "dark") saved = "display";
-                if (saved === "paper" || saved === "display") root.dataset.theme = saved;
-            } catch (e) {}
-            root.classList.add("js");
-            setTimeout(function () {
-                if (!window.__siteReady) root.classList.remove("js");
-            }, 2500);
+            var saved = null;
+            try { saved = localStorage.getItem("theme"); } catch (e) {}
+            if (saved === "paper") saved = "light";
+            if (saved === "display") saved = "dark";
+            if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+            var still = matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-height: 480px)").matches;
+            root.classList.add("js", still ? "still" : "moving");
+            setTimeout(function () { if (!window.__siteReady) root.classList.remove("js", "moving", "still"); }, 6000);
         })();
     </script>
 
@@ -63,7 +59,6 @@
             { "@type": "CollegeOrUniversity", "name": "Brown University" },
             { "@type": "CollegeOrUniversity", "name": "Macalester College" }
         ],
-        "knowsAbout": ["Higgs boson", "Experimental particle physics", "SMEFT", "STXS", "Electron identification", "Machine learning", "Jet calibration", "Nucleosynthesis", "Cosmology"],
         "sameAs": [
             "https://scholar.google.com/citations?hl=en&user=hYP0soIAAAAJ",
             "https://inspirehep.net/authors/2957887",
@@ -75,612 +70,310 @@
     </script>
 </head>
 <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#about">Skip to the text</a>
 
     <header class="bar" id="bar">
-        <a class="bar-brand" href="#top" aria-label="Haoxuan Sun, back to top">
-            <span class="bar-name">Haoxuan Sun</span>
-            <span class="bar-status mono"><i class="live" aria-hidden="true"></i>ATLAS · HKUST</span>
-        </a>
-
-        <nav class="bar-nav mono" aria-label="Sections">
-            <a href="#physics">Research</a>
-            <a href="#logbook">Projects</a>
+        <a class="bar-name" href="#top">Haoxuan Sun</a>
+        <nav class="bar-nav" aria-label="Sections">
+            <a href="#note">Research</a>
             <a href="#papers">Papers</a>
-            <a href="#path">Path</a>
+            <a href="#cv">CV</a>
             <a href="#contact">Contact</a>
         </nav>
-
         <div class="bar-tools">
-            <div class="mode mono" role="group" aria-label="Colour mode">
-                <button type="button" data-mode="display" aria-pressed="true">Display</button>
-                <button type="button" data-mode="paper" aria-pressed="false">Paper</button>
-            </div>
-            <button class="bar-btn mono" id="paletteOpen" type="button" aria-haspopup="dialog">
-                <span class="k" aria-hidden="true">⌘K</span><span class="menu-label">Menu</span>
-            </button>
+            <button type="button" id="finderOpen" aria-haspopup="dialog">Search</button>
+            <button type="button" id="themeToggle"><span class="for-light">Dark</span><span class="for-dark">Light</span><span class="sr"> mode</span></button>
         </div>
     </header>
 
     <main id="main">
 
-        <!-- ============ HERO: interactive event display ============ -->
-        <section class="hero" id="top" aria-label="Introduction">
-            <div class="hero-visual" id="eventDisplay">
-                <canvas id="detector" role="img" aria-label="Animated schematic event display: a toy Higgs boson decaying to four leptons in the transverse view of an ATLAS-like detector. Electrons are drawn in green, muons in red."></canvas>
-                <div class="det-tip mono" id="detTip" hidden><b></b><span></span></div>
-            </div>
+        <!-- ================= the display ================= -->
+        <section class="stage" id="top" aria-label="Introduction and event display">
+            <div class="stage-pin">
+                <canvas class="display" id="display" tabindex="0" role="img"
+                    aria-label="Figure 1. A simulated Higgs boson decay to two electrons and two muons, drawn inside a wireframe of the ATLAS detector. Use the arrow keys to rotate it."></canvas>
+                <div class="tags" id="tags" aria-hidden="true"></div>
 
-            <div class="hero-copy">
-                <p class="kicker mono">PhD candidate · Department of Physics, HKUST<br>ATLAS Collaboration · Hong Kong PhD Fellow</p>
-                <h1 class="hero-name" aria-label="Haoxuan (Frank) Sun">
-                    <span class="m" aria-hidden="true"><span>Haoxuan</span></span>
-                    <span class="m" aria-hidden="true"><span>Sun<em class="aka">(Frank)</em></span></span>
-                </h1>
-                <p class="hero-line">I measure the Higgs boson through its decay to four leptons, and train neural networks to tell electrons from everything else.</p>
-                <div class="hero-actions">
-                    <a class="btn btn-solid" href="#physics">See the physics <span aria-hidden="true">↓</span></a>
-                    <a class="btn" href="Haoxuan_Sun_CV.pdf" download>Download CV <span class="mono small">PDF</span></a>
-                    <a class="btn" href="mailto:hsunbl@connect.ust.hk">Email me</a>
-                </div>
-            </div>
-
-            <aside class="readout mono" aria-label="Event display readout">
-                <div class="ro-head">
-                    <span>Toy MC · event <b id="roEvt">0001</b></span>
-                    <span class="ro-ctl">
-                        <button type="button" id="roNext">New event</button>
-                        <button type="button" id="roPause" aria-pressed="false">Pause</button>
-                    </span>
-                </div>
-                <dl class="ro-grid">
-                    <div><dt>Channel</dt><dd id="roChan">H → ZZ* → 2e2μ</dd></div>
-                    <div><dt>m<sub>4ℓ</sub></dt><dd><b id="roMass">125.0</b> GeV</dd></div>
-                    <div><dt>p<sub>T</sub>(ℓ)</dt><dd id="roPt">—</dd></div>
-                    <div><dt>Tracks</dt><dd id="roTrk">—</dd></div>
-                </dl>
-                <ul class="ro-legend">
-                    <li><i class="sw sw-e"></i>electron</li>
-                    <li><i class="sw sw-mu"></i>muon</li>
-                    <li><i class="sw sw-bg"></i>other tracks</li>
-                </ul>
-                <p class="ro-note">Click the detector for another collision. Schematic toy simulation, not ATLAS data.</p>
-            </aside>
-        </section>
-
-        <!-- ============ § 00 ABSTRACT ============ -->
-        <section class="sec abstract wrap" id="abstract" aria-labelledby="abstract-title">
-            <div class="rule"></div>
-            <div class="abs-grid">
-                <div class="abs-label">
-                    <p class="sec-num mono">§ 00</p>
-                    <h2 class="mono" id="abstract-title">Abstract</h2>
-                </div>
-
-                <div class="abs-body">
-                    <p class="abs-text">
-                        I am a PhD candidate in physics at the Hong Kong University of Science and Technology and a member
-                        of the ATLAS Collaboration. My work sits where experimental particle physics meets machine learning:
-                        implementing decay-level simplified template cross-section (STXS) definitions for
-                        <span class="nowrap">H → ZZ* → 4ℓ</span> (ℓ = e, μ), now documented in an ATLAS note, probing Standard Model effective field theory (SMEFT)
-                        modifications of Higgs boson couplings with large Monte Carlo samples, and training a deep-learning
-                        electron identification for Run 3 data. Before HKUST I built neural-network jet calibration at Brown University
-                        and studied physics and mathematics at Macalester College, with papers in stellar nucleosynthesis,
-                        21&nbsp;cm survey science and cosmology.
+                <div class="hero" id="hero">
+                    <h1>Haoxuan <span>(Frank) Sun</span></h1>
+                    <p class="hero-lede">I study how the Higgs boson decays to four leptons. I am a physics PhD candidate at HKUST and a member of the ATLAS Collaboration at CERN.</p>
+                    <p class="hero-links">
+                        <a href="#note">ATLAS note</a>
+                        <a href="#papers">Papers</a>
+                        <a href="Haoxuan_Sun_CV.pdf" download>CV (PDF)</a>
+                        <a href="mailto:hsunbl@connect.ust.hk">Email</a>
                     </p>
-                    <p class="abs-keys">
-                        <span class="mono">Keywords</span>
-                        Higgs boson · H → ZZ* → 4ℓ · STXS · SMEFT · electron identification · deep learning · jet calibration ·
-                        nucleosynthesis · cosmology
-                    </p>
-                    <dl class="abs-facts mono">
-                        <div><dt>Supervisor</dt><dd>Prof. Kirill Prokofiev</dd></div>
-                        <div><dt>Funding</dt><dd>Hong Kong PhD Fellowship Scheme</dd></div>
-                        <div><dt>Expected</dt><dd>PhD, May 2028</dd></div>
-                        <div><dt>Based in</dt><dd>Hong Kong SAR, China</dd></div>
+                </div>
+
+                <div class="event" id="eventCard">
+                    <p class="event-title" id="eventTitle" aria-live="polite">Simulated Higgs boson decay to 2e2μ</p>
+                    <dl>
+                        <div><dt>m<sub>4ℓ</sub></dt><dd id="m4l">124.9 GeV</dd></div>
+                        <div><dt>m<sub>12</sub></dt><dd id="m12">88.0 GeV</dd></div>
+                        <div><dt>m<sub>34</sub></dt><dd id="m34">33.9 GeV</dd></div>
+                        <div class="event-clock"><dt>Time</dt><dd id="clock">45 ns</dd></div>
                     </dl>
+                    <div class="event-buttons">
+                        <button type="button" id="fire">New collision</button>
+                        <button type="button" id="pause" aria-pressed="false">Pause</button>
+                    </div>
+                    <p class="event-note">Drag to rotate. Generated in your browser, not ATLAS data.</p>
                 </div>
 
-                <figure class="abs-fig">
-                    <img src="assets/portrait.jpg" width="880" height="1131" alt="Portrait of Haoxuan Sun" loading="lazy" decoding="async">
-                    <figcaption class="mono"><b>Fig. 1</b> The author.</figcaption>
+                <div class="say" id="sayScale">
+                    <p>The drawing is to scale. Electrons stop in the calorimeter, about two metres from the beam. Muons cross the whole detector, 44 metres long, and leave a trail of hits in the chambers around the toroid magnet.</p>
+                </div>
+
+                <div class="say say-peak" id="sayPeak">
+                    <p>One event could always be background, so we count many and place each at the mass of its four leptons. The Higgs boson is the narrow peak at 125 GeV.</p>
+                    <p class="small">The Higgs boson events come from the same generator as the display. The background shapes are drawn by hand, and nothing here is ATLAS data.</p>
+                </div>
+                <figure class="peak" id="peak">
+                    <svg id="spectrum" role="img" aria-label="Figure 2. Toy distribution of the four-lepton invariant mass from 70 to 170 GeV. A Z boson peak stands at 91 GeV and the Higgs boson peak at 125 GeV, above a flat background."></svg>
                 </figure>
             </div>
         </section>
 
-        <!-- ============ § 01 SIGNAL FROM NOISE (pinned) ============ -->
-        <section class="sec physics" id="physics" aria-labelledby="physics-title">
-            <div class="wrap sec-head">
-                <div class="rule"></div>
-                <p class="sec-num mono">§ 01 · Research</p>
-                <h2 class="sec-title split" id="physics-title">
-                    <span class="m"><span>Signal</span></span>
-                    <span class="m"><span><em>from</em> noise<i class="dot">.</i></span></span>
-                </h2>
-                <p class="sec-dek">
-                    One analysis chain in four steps. Scroll to build a four-lepton mass spectrum and see where each of my
-                    projects sits in it.
-                </p>
-            </div>
+        <!-- ================= the paper ================= -->
+        <div class="paper">
 
-            <div class="pin" id="pin">
-                <div class="pin-stage wrap">
-                    <div class="pin-text">
-                        <ol class="steps-nav mono" aria-label="Jump to step">
-                            <li><button type="button" data-goto="0">01 Collide</button></li>
-                            <li><button type="button" data-goto="1">02 Identify</button></li>
-                            <li><button type="button" data-goto="2">03 Measure</button></li>
-                            <li><button type="button" data-goto="3">04 Interpret</button></li>
-                        </ol>
+            <section class="about" id="about" aria-label="About">
+                <div class="about-text">
+                    <p class="lead">I work on one decay, <span class="tex"><i>H</i> → <i>ZZ</i>* → 4ℓ</span>, from two ends. I define the region it is measured in, so that theorists can use the result, and I train a neural network to find its softest electrons.</p>
+                    <p>My supervisor at the Hong Kong University of Science and Technology is Kirill Prokofiev, and my PhD is funded by the Hong Kong PhD Fellowship Scheme. Before that I built neural networks for jet calibration at Brown University and studied physics and mathematics at Macalester College. Along the way I worked on stellar nucleosynthesis <a class="cite" href="#ref-2">[2]</a> <a class="cite" href="#ref-5">[5]</a>, a galaxy redshift survey for 21&nbsp;cm cosmology <a class="cite" href="#ref-3">[3]</a> and modified gravity <a class="cite" href="#ref-4">[4]</a>.</p>
+                </div>
+                <img class="portrait" src="assets/portrait.jpg" width="880" height="1144" alt="Haoxuan Sun" loading="lazy" decoding="async">
+            </section>
 
-                        <div class="steps">
-                            <article class="step is-active" data-step="0">
-                                <p class="step-k mono">01 / 04 · Collide</p>
-                                <h3>Forty million crossings a second.</h3>
-                                <p>
-                                    The LHC collides protons at √s = 13.6 TeV. Almost all of it is Standard Model background:
-                                    ZZ* production, Z bosons produced with jets, and top-quark pairs. In the four-lepton
-                                    invariant mass that background has a shape, with a narrow Z → 4ℓ peak at 91 GeV and a rise
-                                    where two on-shell Z bosons become possible near 182 GeV.
-                                </p>
-                            </article>
-
-                            <article class="step" data-step="1">
-                                <p class="step-k mono">02 / 04 · Identify</p>
-                                <h3>Find the electrons.</h3>
-                                <p>
-                                    Each event depends on identifying four leptons among thousands of tracks. With the EGamma
-                                    group I am training a deep neural network (DNN) electron identification on Run 3 data to
-                                    replace the current likelihood-based (Bayes) classifier, focusing on the low-p<sub>T</sub>
-                                    electrons that H → 4ℓ relies on. Tighter identification reduces the background from
-                                    misidentified and non-prompt leptons.
-                                </p>
-                                <p class="step-tag mono"><i class="live" aria-hidden="true"></i>Current project · Jan 2026 to present</p>
-                            </article>
-
-                            <article class="step" data-step="2">
-                                <p class="step-k mono">03 / 04 · Measure</p>
-                                <h3>A peak at 125 GeV.</h3>
-                                <p>
-                                    What survives shows a narrow resonance at the Higgs boson mass, on top of the ZZ* continuum.
-                                    The four-lepton final state has a small branching ratio but little background, and every
-                                    lepton is measured precisely, so the peak is narrow.
-                                </p>
-                            </article>
-
-                            <article class="step" data-step="3">
-                                <p class="step-k mono">04 / 04 · Interpret</p>
-                                <h3>Ask what it means.</h3>
-                                <p>
-                                    In the RML subgroup I implement decay STXS fiducial definitions in Athena and generate MadGraph
-                                    and Pythia samples to see how SMEFT operators change cross-sections and yields, which is where
-                                    effects beyond the Standard Model could appear. The first result is public as the ATLAS note
-                                    <a class="step-link" href="#paper-lif">arXiv:2611.30272</a>.
-                                </p>
-                                <p class="step-tag mono"><i class="live" aria-hidden="true"></i>Current project · Sep 2025 to present</p>
-                            </article>
-                        </div>
-
-                        <div class="pin-progress" aria-hidden="true"><i id="pinBar"></i></div>
+            <section class="work" id="note" aria-labelledby="note-title">
+                <h2 id="note-title">A fiducial region that ignores the boost</h2>
+                <div class="columns">
+                    <div class="prose">
+                        <p>To turn an event count into a cross-section, ATLAS needs the fraction of <span class="tex"><i>H</i> → 4ℓ</span> decays that pass its lepton cuts. When those cuts are on transverse momentum, the fraction depends on how fast the Higgs boson was moving, because a boosted boson throws its leptons out harder. It also changes if new physics alters the decay, so anyone testing an effective field theory (EFT) has to correct for it again.</p>
+                        <p>The note I worked on <a class="cite" href="#ref-1">[1]</a> uses a Lorentz-invariant fiducial (LIF) region. It cuts only on quantities that do not depend on the boost: the dilepton masses, and the angles between leptons in the Higgs boson rest frame. In ATLAS simulation its acceptance is 0.8546 and agrees between production modes to 0.07%. Published simplified template cross-sections can be rescaled to this region and used in EFT interpretations without EFT-dependent corrections to the reconstruction efficiency.</p>
                     </div>
+                    <aside class="margin">
+                        <p>ATL-PHYS-PUB-2026-029, November 2026</p>
+                        <p>I was the main analyser and the Analysis Team contact editor.</p>
+                        <p><a href="https://arxiv.org/abs/2611.30272" target="_blank" rel="noopener noreferrer">arXiv:2611.30272</a><br><a href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PUBNOTES/ATL-PHYS-PUB-2026-029/" target="_blank" rel="noopener noreferrer">ATLAS public page</a></p>
+                    </aside>
+                </div>
 
-                    <figure class="pin-plot">
-                        <p class="plot-label mono"><b>Toy model</b><span class="pl-extra"> · √s = 13.6 TeV</span> · illustrative, not ATLAS data</p>
-                        <div class="plot-box">
-                            <canvas id="spectrum" role="img" aria-label="Toy model, not ATLAS data. Four-lepton invariant mass spectrum from 70 to 200 GeV, built in four steps: background alone, with a narrow Z to four-lepton peak at 91 GeV and a rise near 182 GeV; the background reduced by tighter lepton identification; a Higgs boson peak at 125 GeV with pseudo-data; and the Higgs peak split into the 4 mu, 2e2mu, 2mu2e and 4e final states with an illustrative SMEFT shift."></canvas>
+                <figure class="fig" id="figBoost">
+                    <div class="boost">
+                        <div class="boost-frames">
+                            <div class="frame">
+                                <p class="frame-name">Higgs boson at rest</p>
+                                <svg id="restFrame" role="img" aria-label="Transverse momenta of the four leptons in the Higgs boson rest frame"></svg>
+                                <p class="verdict" id="lifVerdict"></p>
+                            </div>
+                            <div class="frame">
+                                <p class="frame-name">In the laboratory</p>
+                                <svg id="labFrame" role="img" aria-label="Transverse momenta of the same four leptons in the laboratory, with the nominal cuts drawn as rings"></svg>
+                                <p class="verdict" id="nominalVerdict" aria-live="polite"></p>
+                            </div>
                         </div>
-                        <ul class="plot-legend mono">
-                            <li data-from="2"><i class="sw sw-dot"></i>Pseudo-data ± √N</li>
-                            <li data-from="2"><i class="sw sw-sig"></i>Higgs, m<sub>H</sub> = 125 GeV</li>
-                            <li data-from="0"><i class="sw sw-zz"></i>ZZ*</li>
-                            <li data-from="0"><i class="sw sw-red"></i>Z+jets, tt̄</li>
-                            <li data-from="3" class="fs"><i class="sw sw-mu4"></i>4μ</li>
-                            <li data-from="3" class="fs"><i class="sw sw-sig"></i>2e2μ</li>
-                            <li data-from="3" class="fs"><i class="sw sw-sig2"></i>2μ2e</li>
-                            <li data-from="3" class="fs"><i class="sw sw-e4"></i>4e</li>
-                            <li data-from="3"><i class="sw sw-smeft"></i>Illustrative SMEFT shift</li>
+                        <div class="boost-plot">
+                            <svg id="acceptance" role="img" aria-label="Fraction of decays accepted against Higgs boson transverse momentum. The Lorentz-invariant region stays at 0.88. The nominal selection climbs from about 0.53 to 0.66."></svg>
+                            <label class="slider" id="boostSlider"><span class="sr">Higgs boson transverse momentum in GeV</span><input type="range" id="boostInput" min="0" max="300" step="2" value="20"></label>
+                            <p class="slider-help"><span>Drag to boost the Higgs boson: <output id="boostValue" for="boostInput">20 GeV</output></span><button type="button" id="nextDecay">Another decay</button></p>
+                        </div>
+                    </div>
+                    <figcaption><b>Figure 3.</b> Left: the momenta in one decay, at rest and boosted, seen along the beam. Rings mark the nominal cuts at 5, 10, 15 and 20 GeV. Right: the fraction of 10&nbsp;000 decays that each selection accepts, calculated in your browser at leading order with the cuts of Table 1 in the note. The grey band and the dashed line are the note's own values from full simulation. My version has no photon radiation or higher-order corrections, and it sits slightly above the dashed line. <span id="boostStatus" class="working"></span></figcaption>
+                </figure>
+            </section>
+
+            <section class="work" id="electrons" aria-labelledby="electrons-title">
+                <h2 id="electrons-title">Finding the softest electron</h2>
+                <div class="columns">
+                    <div class="prose">
+                        <p>At least one of the four leptons usually carries little momentum. In this simulation half of the decays have a lepton below <span id="medianText">9</span>&nbsp;GeV in the laboratory. That is where electrons are hardest to tell from jets and converted photons, and losing one electron loses the event.</p>
+                        <p>With the ATLAS EGamma group I am training a deep neural network (DNN) to identify electrons in Run 3 data. It is meant to replace the current likelihood-based (Bayes) classifier, and I am concentrating on low transverse momentum. I prepare the training samples with the tag-and-probe framework and am moving the model from TensorFlow to Salt so that it fits into ATLAS software.</p>
+                    </div>
+                    <aside class="margin">
+                        <p>In progress since January 2026</p>
+                        <p>ATLAS EGamma group, HKUST</p>
+                    </aside>
+                </div>
+
+                <figure class="fig" id="figSoft">
+                    <svg id="softest" role="img" aria-label="Distribution of the transverse momentum of the softest lepton in Higgs boson decays to four leptons. It peaks near 7 GeV and falls to almost nothing by 30 GeV."></svg>
+                    <label class="slider" id="softSlider"><span class="sr">Lowest lepton transverse momentum accepted, in GeV</span><input type="range" id="softInput" min="0" max="30" step="0.5" value="10"></label>
+                    <p class="slider-help"><output id="softValue" for="softInput"></output></p>
+                    <figcaption><b>Figure 4.</b> Transverse momentum of the softest lepton in simulated <span class="tex"><i>H</i> → <i>ZZ</i>* → 4ℓ</span> decays, before any detector effects. The shaded part survives the threshold you set. This shows why the low end matters. It says nothing about how well the network performs.</figcaption>
+                </figure>
+            </section>
+
+            <section class="work" id="more" aria-labelledby="more-title">
+                <h2 id="more-title">More of my work</h2>
+                <div class="entries">
+                    <article class="entry">
+                        <p class="when">Since September 2025</p>
+                        <div>
+                            <h3>Decay STXS in ATLAS software</h3>
+                            <p>I implement the fiducial cuts for Higgs boson decay simplified template cross-sections (STXS) in the Athena framework, and extend the derivation and ntuple workflow of the four-lepton analysis. I also generate large Monte Carlo samples with MadGraph and Pythia to see how cross-sections and yields change with the Wilson coefficients of the Standard Model effective field theory.</p>
+                            <p class="quiet">ATLAS RML subgroup, HKUST</p>
+                        </div>
+                    </article>
+                    <article class="entry">
+                        <p class="when">January 2024 to November 2025</p>
+                        <div>
+                            <h3>Neural networks for jet calibration</h3>
+                            <p>I built networks that calibrate jets from their constituents, using a Particle Flow Network, a two-stream architecture and knowledge distillation. They were integrated into the existing calibration framework and validated on CMS open data, with small residual error. The code is public and accepts several kinds of jet input.</p>
+                            <p class="quiet">Brown University, with Jennifer Roloff</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="work" id="papers" aria-labelledby="papers-title">
+                <h2 id="papers-title">Papers</h2>
+                <ol class="refs">
+                    <li id="ref-1">
+                        <h3><a href="https://arxiv.org/abs/2611.30272" target="_blank" rel="noopener noreferrer">Lorentz-invariant fiducial decay selection for the ATLAS <span class="tex"><i>H</i> → <i>ZZ</i>* → 4ℓ</span> STXS measurement</a></h3>
+                        <p>ATLAS Collaboration. <b>H. Sun</b>, main analyser and Analysis Team contact editor.</p>
+                        <p><cite>ATLAS PUB note</cite> ATL-PHYS-PUB-2026-029 (2026), arXiv:2611.30272</p>
+                        <p class="ref-links"><a href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PUBNOTES/ATL-PHYS-PUB-2026-029/" target="_blank" rel="noopener noreferrer">Figures</a><a href="https://inspirehep.net/literature/3232407" target="_blank" rel="noopener noreferrer">INSPIRE</a><button type="button" data-bib="lif">Copy BibTeX</button></p>
+                    </li>
+                    <li id="ref-2">
+                        <h3><a href="https://doi.org/10.3847/1538-4357/add68f" target="_blank" rel="noopener noreferrer">The Impact of Initial Composition on Massive Star Evolution and Nucleosynthesis</a></h3>
+                        <p>C. West, A. Heger, B. Côté, L. Serxner and <b>H. Sun</b></p>
+                        <p><cite>The Astrophysical Journal</cite> 987, 51 (2025), arXiv:2410.16594</p>
+                        <p class="ref-links"><a href="https://arxiv.org/abs/2410.16594" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://inspirehep.net/literature/3098229" target="_blank" rel="noopener noreferrer">INSPIRE</a><button type="button" data-bib="apj">Copy BibTeX</button></p>
+                        <details>
+                            <summary>Cited by 2</summary>
+                            <ul>
+                                <li>B. Liu et al., <a href="https://doi.org/10.3847/1538-4357/ae81a1" target="_blank" rel="noopener noreferrer">Impact of Initial Mass Function on the Chemical Evolution of High-redshift Galaxies</a>, ApJ (2026)</li>
+                                <li>T. Mera et al., <a href="https://doi.org/10.3847/1538-4357/ae66ed" target="_blank" rel="noopener noreferrer">Probing the 3D Structures of Supernovae through IR Signatures of CO and SiO</a>, ApJ (2026)</li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li id="ref-3">
+                        <h3><a href="https://arxiv.org/abs/2512.23899" target="_blank" rel="noopener noreferrer">The Tianlai–WIYN North Celestial Cap Redshift Survey</a></h3>
+                        <p>R. Ansari, G. A. Marques, J. P. Marriner, O. Perdereau, E. Pinetti, L. Robinthal, A. Stebbins, <b>H. Sun</b>, P. Timbie, G. S. Tucker, E. Doyle, J. Chu, E. R. Karaalp, X. Chen, J. Li and F. Wu</p>
+                        <p>arXiv:2512.23899 (2025)</p>
+                        <p class="ref-links"><a href="https://inspirehep.net/literature/3096626" target="_blank" rel="noopener noreferrer">INSPIRE</a><button type="button" data-bib="tianlai">Copy BibTeX</button></p>
+                        <details>
+                            <summary>Cited by 1</summary>
+                            <ul>
+                                <li>G. He et al., <a href="https://doi.org/10.1088/1674-4527/ae6170" target="_blank" rel="noopener noreferrer">21 cm Power Spectrum Analysis of North Celestial Pole Observations with the Tianlai Dish Pathfinder Array</a>, Research in Astronomy and Astrophysics (2026)</li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li id="ref-4">
+                        <h3><a href="https://arxiv.org/abs/2403.07250" target="_blank" rel="noopener noreferrer">Renormalizable Cosmology Based on Gauss–Bonnet Theory with Torsion</a></h3>
+                        <p>Z. Hu, Z. Gao, <b>H. Sun</b>, C. Chen and X. Yang</p>
+                        <p>arXiv:2403.07250 (2024)</p>
+                        <p class="ref-links"><a href="https://inspirehep.net/literature/2767795" target="_blank" rel="noopener noreferrer">INSPIRE</a><button type="button" data-bib="gauss">Copy BibTeX</button></p>
+                        <details>
+                            <summary>Cited by 2</summary>
+                            <ul>
+                                <li>K. Lehnert, <a href="https://doi.org/10.1002/prop.70073" target="_blank" rel="noopener noreferrer">Hitchhiker's Guide to the Swampland: The Cosmologist's Handbook to the String-Theoretical Swampland Programme</a>, Fortschritte der Physik (2026)</li>
+                                <li>Z. Hu et al., <a href="https://doi.org/10.1002/asna.20250029" target="_blank" rel="noopener noreferrer">Gauss–Bonnet Theory and Applications in Cosmology</a>, Astronomische Nachrichten (2025)</li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li id="ref-5">
+                        <h3><a href="https://digitalcommons.macalester.edu/mjpa/vol11/iss1/14" target="_blank" rel="noopener noreferrer">Machine Learning Refinements to Metallicity-Dependent Isotopic Abundances</a></h3>
+                        <p><b>H. Sun</b></p>
+                        <p><cite>Macalester Journal of Physics and Astronomy</cite> 11, 14 (2023), arXiv:2403.02678</p>
+                        <p class="ref-links"><a href="https://arxiv.org/abs/2403.02678" target="_blank" rel="noopener noreferrer">arXiv</a><button type="button" data-bib="mjpa">Copy BibTeX</button></p>
+                        <details>
+                            <summary>Cited by 1</summary>
+                            <ul>
+                                <li>M. S. Smith and D. Lu, <a href="https://doi.org/10.3389/fspas.2024.1494439" target="_blank" rel="noopener noreferrer">Machine learning opportunities for nucleosynthesis studies</a>, Frontiers in Astronomy and Space Sciences (2024)</li>
+                            </ul>
+                        </details>
+                    </li>
+                </ol>
+
+                <h3 class="table-title" id="talks">Talks and posters</h3>
+                <table class="booktabs">
+                    <thead><tr><th scope="col">Date</th><th scope="col">Meeting</th><th scope="col">Place</th><th scope="col">Format</th></tr></thead>
+                    <tbody>
+                        <tr><td>Mar 2026</td><td>AoE Mini-Symposium 2026</td><td>Hong Kong SAR, China</td><td>Talk</td></tr>
+                        <tr><td>Nov 2024</td><td>Brown University Department of Physics Annual Poster Session</td><td>Providence, RI</td><td>Poster</td></tr>
+                        <tr><td>Apr 2024</td><td>APS April Meeting</td><td>Sacramento, CA</td><td>Poster</td></tr>
+                        <tr><td>Mar 2024</td><td>APS March Meeting</td><td>Minneapolis, MN</td><td>Poster</td></tr>
+                        <tr><td>Aug 2023</td><td>AAS Solar Physics Division Annual Meeting</td><td>Minneapolis, MN</td><td>Poster</td></tr>
+                        <tr><td>Sep 2022</td><td>Macalester Showcase of Summer Creative Endeavors, Research and Scholarship</td><td>St. Paul, MN</td><td>Poster</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="work" id="cv" aria-labelledby="cv-title">
+                <div class="cv-head">
+                    <h2 id="cv-title">Curriculum vitae</h2>
+                    <a class="button" href="Haoxuan_Sun_CV.pdf" download>Download the PDF</a>
+                </div>
+
+                <div class="entries">
+                    <div class="entry">
+                        <h3 class="when">Education</h3>
+                        <ul class="degrees">
+                            <li><b>PhD in Physics</b>, Hong Kong University of Science and Technology <span>2025 to 2028 (expected)</span></li>
+                            <li><b>MS in Physics</b>, Brown University, GPA 3.83 of 4.00 <span>2023 to 2025</span></li>
+                            <li><b>BA in Physics and Mathematics</b>, Macalester College, GPA 3.92 of 4.00 <span>2019 to 2023</span></li>
                         </ul>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ § 02 LOGBOOK ============ -->
-        <section class="sec logbook wrap" id="logbook" aria-labelledby="logbook-title">
-            <div class="sec-head">
-                <div class="rule"></div>
-                <p class="sec-num mono">§ 02 · Projects</p>
-                <h2 class="sec-title split" id="logbook-title">
-                    <span class="m"><span>The <em>logbook</em><i class="dot">.</i></span></span>
-                </h2>
-                <p class="sec-dek">What I am building, in detail: two ATLAS projects at HKUST, each tied to its step in the analysis chain, and the calibration work that led to them.</p>
-            </div>
-
-            <article class="log">
-                <div class="rule"></div>
-                <a class="log-idx" href="#physics" data-goto-step="3" aria-label="Analysis step 4, Interpret: show it in the spectrum">
-                    <span class="mono">Step</span><b>4</b><span class="mono">Interpret <span aria-hidden="true">↑</span></span>
-                </a>
-                <div class="log-meta mono">
-                    <p class="now"><i class="live" aria-hidden="true"></i>Sep 2025 to present</p>
-                    <p>ATLAS Collaboration</p>
-                    <p>RML subgroup · HKUST</p>
-                </div>
-                <div class="log-body">
-                    <h3>Decay STXS implementation in the H → ZZ* → 4ℓ sector</h3>
-                    <ul>
-                        <li>Implementing fiducial cut definitions for Higgs boson decay STXS in the ATLAS Athena framework, extending the derivation and ntuple workflow for the H → ZZ* → 4ℓ analysis chain.</li>
-                        <li>Investigating SMEFT modifications of Higgs couplings with large-scale Monte Carlo generation in MadGraph and Pythia, producing cross-section and yield distributions as functions of the Wilson coefficients.</li>
-                        <li>Main analyser and Analysis Team contact editor of the ATLAS note <a href="#paper-lif">ATL-PHYS-PUB-2026-029</a> (arXiv:2611.30272), which recasts the H → ZZ* → 4ℓ STXS results into a Lorentz-invariant fiducial decay region so that EFT interpretations need no EFT-dependent corrections for the reconstruction efficiency.</li>
-                    </ul>
-                    <p class="tags mono"><span>Athena</span><span>STXS</span><span>SMEFT</span><span>MadGraph</span><span>Pythia</span><span>ATL-PHYS-PUB-2026-029</span></p>
-                </div>
-            </article>
-
-            <article class="log">
-                <div class="rule"></div>
-                <a class="log-idx" href="#physics" data-goto-step="1" aria-label="Analysis step 2, Identify: show it in the spectrum">
-                    <span class="mono">Step</span><b>2</b><span class="mono">Identify <span aria-hidden="true">↑</span></span>
-                </a>
-                <div class="log-meta mono">
-                    <p class="now"><i class="live" aria-hidden="true"></i>Jan 2026 to present</p>
-                    <p>ATLAS Collaboration</p>
-                    <p>EGamma subgroup · HKUST</p>
-                </div>
-                <div class="log-body">
-                    <h3>DNN-based electron identification for Run 3 ATLAS data</h3>
-                    <ul>
-                        <li>Training a deep neural network (DNN) electron identification menu on Run 3 data to replace the current likelihood-based (Bayes) classifier, focusing on low-p<sub>T</sub> performance relevant to H → 4ℓ signatures.</li>
-                        <li>Preparing training samples with the tag-and-probe framework and migrating the trained model from TensorFlow to the Salt framework for more flexibility and cleaner integration with ATLAS software.</li>
-                    </ul>
-                    <p class="tags mono"><span>Deep learning</span><span>Tag-and-probe</span><span>TensorFlow</span><span>Salt</span></p>
-                </div>
-            </article>
-
-            <article class="log">
-                <div class="rule"></div>
-                <p class="log-idx">
-                    <span class="mono">Before</span><b>CMS</b><span class="mono">open data</span>
-                </p>
-                <div class="log-meta mono">
-                    <p>Jan 2024 to Nov 2025</p>
-                    <p>Brown University</p>
-                    <p>Advisor: Dr. Jennifer Roloff</p>
-                </div>
-                <div class="log-body">
-                    <h3>Neural-network jet calibration</h3>
-                    <ul>
-                        <li>Developed neural-network models for jet calibration, integrating a Particle Flow Network (PFN) to reconstruct jet constituents.</li>
-                        <li>Tuned and validated hyperparameters to find optimal configurations, and implemented a dual-stream framework with knowledge distillation that improved calibration accuracy.</li>
-                        <li>Integrated the models into the existing calibration framework and validated them against CMS open data, with consistent performance and minimal residual error.</li>
-                        <li>Released the code publicly, with configurable settings for multiple input jet data types.</li>
-                    </ul>
-                    <p class="tags mono"><span>Particle Flow Network</span><span>Knowledge distillation</span><span>CMS open data</span></p>
-                </div>
-            </article>
-        </section>
-
-        <!-- ============ § 03 PAPERS ============ -->
-        <section class="sec papers wrap" id="papers" aria-labelledby="papers-title">
-            <div class="sec-head">
-                <div class="rule"></div>
-                <p class="sec-num mono">§ 03 · Publications</p>
-                <h2 class="sec-title split" id="papers-title">
-                    <span class="m"><span>Papers <em>&amp;</em> talks<i class="dot">.</i></span></span>
-                </h2>
-                <p class="sec-dek">Five papers and notes, from Higgs physics with ATLAS to astrophysics, survey science and cosmology, cited by five works across three indexes so far.</p>
-            </div>
-
-            <ol class="paper-list">
-                <li class="paper" id="paper-lif" data-cite="ATLAS Collaboration (2026). Lorentz-invariant fiducial decay selection for the ATLAS H → ZZ* → 4ℓ STXS measurement. ATL-PHYS-PUB-2026-029, arXiv:2611.30272 [hep-ex].">
-                    <div class="paper-year mono"><b>2026</b><span>ATLAS note</span></div>
-                    <div class="paper-main">
-                        <h3 class="paper-title"><a href="https://arxiv.org/abs/2611.30272" target="_blank" rel="noopener noreferrer">Lorentz-invariant fiducial decay selection for the ATLAS <span class="nowrap">H → ZZ* → 4ℓ</span> STXS measurement</a></h3>
-                        <p class="paper-authors">ATLAS Collaboration · <b class="me">H. Sun</b>, main analyser and Analysis Team contact editor</p>
-                        <p class="paper-venue mono"><span class="nowrap">ATL-PHYS-PUB-2026-029</span> · <span class="nowrap">arXiv:2611.30272 [hep-ex]</span></p>
-                        <p class="paper-summary">
-                            This note shows, with simulated signal events at √s = 13.6 TeV, that the H → ZZ* → 4ℓ STXS results can be
-                            recast into one Lorentz-invariant fiducial (LIF) decay region. The Standard Model acceptance of 0.8546 is
-                            production-independent to 0.07%, and the reconstruction efficiency changes by at most 6% over the probed
-                            ranges of the Wilson coefficients, so existing STXS cross-sections can be rescaled to this region and used
-                            in EFT interpretations without EFT-dependent efficiency corrections.
-                        </p>
                     </div>
-                    <div class="paper-actions mono">
-                        <a href="https://arxiv.org/abs/2611.30272" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a>
-                        <a href="https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PUBNOTES/ATL-PHYS-PUB-2026-029/" target="_blank" rel="noopener noreferrer">ATLAS page <span aria-hidden="true">↗</span></a>
-                        <a href="https://inspirehep.net/literature/3232407" target="_blank" rel="noopener noreferrer">INSPIRE <span aria-hidden="true">↗</span></a>
-                        <button type="button" class="copy-cite">Copy citation</button>
+                    <div class="entry">
+                        <h3 class="when">Awards</h3>
+                        <p>Hong Kong PhD Fellowship Scheme and Redbird Scholarship at HKUST. Physics Honors Program, Turck Presidential Scholarship (four times) and Dean's List in every semester at Macalester.</p>
                     </div>
-                </li>
-
-                <li class="paper" data-cite="West, C., Heger, A., Côté, B., Serxner, L., &amp; Sun, H. (2025). The Impact of Initial Composition on Massive Star Evolution and Nucleosynthesis. The Astrophysical Journal, 987(1), 51.">
-                    <div class="paper-year mono"><b>2025</b><span>Journal</span></div>
-                    <div class="paper-main">
-                        <h3 class="paper-title"><a href="https://iopscience.iop.org/article/10.3847/1538-4357/add68f" target="_blank" rel="noopener noreferrer">The Impact of Initial Composition on Massive Star Evolution and Nucleosynthesis</a></h3>
-                        <p class="paper-authors">C. West, A. Heger, B. Côté, L. Serxner, <b class="me">H. Sun</b></p>
-                        <p class="paper-venue mono">The Astrophysical Journal 987 (1), 51 · arXiv:2410.16594</p>
-                        <details class="cites">
-                            <summary class="mono">Cited by 2</summary>
-                            <ol>
-                                <li><a href="https://inspirehep.net/literature/2931589" target="_blank" rel="noopener noreferrer">Impact of initial mass function on the chemical evolution of high-redshift galaxies</a> <span class="mono">Google Scholar · INSPIRE-HEP</span></li>
-                                <li><a href="https://openalex.org/W7162032482" target="_blank" rel="noopener noreferrer">Probing the 3D Structures of Supernovae through IR Signatures of CO and SiO</a> <span class="mono">OpenAlex · B. Liu et al., 2026</span></li>
-                            </ol>
-                        </details>
+                    <div class="entry">
+                        <h3 class="when">Teaching</h3>
+                        <ul class="degrees">
+                            <li><b>Teaching assistant</b>, HKUST: Physics Capstone Project <span>2025</span></li>
+                            <li><b>Grader</b>, Brown: Advanced Quantum Mechanics, Foundations of Mechanics <span>2024 to 2025</span></li>
+                            <li><b>Preceptor and grader</b>, Macalester: Topology, Introductory Physics I and II, Principles of Physics I and II <span>2021 to 2023</span></li>
+                        </ul>
                     </div>
-                    <div class="paper-actions mono">
-                        <a href="https://iopscience.iop.org/article/10.3847/1538-4357/add68f" target="_blank" rel="noopener noreferrer">Journal <span aria-hidden="true">↗</span></a>
-                        <a href="https://arxiv.org/abs/2410.16594" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a>
-                        <a href="https://inspirehep.net/literature?q=arxiv:2410.16594" target="_blank" rel="noopener noreferrer">INSPIRE <span aria-hidden="true">↗</span></a>
-                        <button type="button" class="copy-cite">Copy citation</button>
+                    <div class="entry">
+                        <h3 class="when">Tools</h3>
+                        <p>Athena, MadGraph, Pythia, Salt, TensorFlow and Mathematica. Python, Java, JavaScript and R. Linux and LaTeX.</p>
                     </div>
-                </li>
-
-                <li class="paper" data-cite="Ansari, R., Marques, G. A., Marriner, J. P., Perdereau, O., Pinetti, E., Robinthal, L., Stebbins, A., Sun, H., Timbie, P., Tucker, G. S., Doyle, E., Chu, J., Karaalp, E. R., Chen, X., Li, J., &amp; Wu, F. (2025). The Tianlai–WIYN North Celestial Cap Redshift Survey. arXiv:2512.23899 [astro-ph.CO].">
-                    <div class="paper-year mono"><b>2025</b><span>Preprint</span></div>
-                    <div class="paper-main">
-                        <h3 class="paper-title"><a href="https://arxiv.org/abs/2512.23899" target="_blank" rel="noopener noreferrer">The Tianlai–WIYN North Celestial Cap Redshift Survey</a></h3>
-                        <p class="paper-authors">R. Ansari, G. A. Marques, J. P. Marriner, O. Perdereau, E. Pinetti, L. Robinthal, A. Stebbins, <b class="me">H. Sun</b>, P. Timbie, G. S. Tucker, E. Doyle, J. Chu, E. R. Karaalp, X. Chen, J. Li, F. Wu</p>
-                        <p class="paper-venue mono"><span class="nowrap">arXiv:2512.23899 [astro-ph.CO]</span></p>
-                        <details class="cites">
-                            <summary class="mono">Cited by 1</summary>
-                            <ol>
-                                <li><a href="https://inspirehep.net/literature/3144845" target="_blank" rel="noopener noreferrer">21 cm Power Spectrum Analysis of North Celestial Pole Observations with the Tianlai Dish Pathfinder Array</a> <span class="mono">INSPIRE-HEP · 2026</span></li>
-                            </ol>
-                        </details>
+                    <div class="entry">
+                        <h3 class="when">Languages</h3>
+                        <p>Mandarin (native), English and Spanish (fluent).</p>
                     </div>
-                    <div class="paper-actions mono">
-                        <a href="https://arxiv.org/abs/2512.23899" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a>
-                        <a href="https://inspirehep.net/literature/3096626" target="_blank" rel="noopener noreferrer">INSPIRE <span aria-hidden="true">↗</span></a>
-                        <button type="button" class="copy-cite">Copy citation</button>
-                    </div>
-                </li>
-
-                <li class="paper" data-cite="Hu, Z., Gao, Z., Sun, H., Chen, C., &amp; Yang, X. (2024). Renormalizable Cosmology Based on Gauss–Bonnet Theory with Torsion. arXiv:2403.07250.">
-                    <div class="paper-year mono"><b>2024</b><span>Preprint</span></div>
-                    <div class="paper-main">
-                        <h3 class="paper-title"><a href="https://arxiv.org/abs/2403.07250" target="_blank" rel="noopener noreferrer">Renormalizable Cosmology Based on Gauss–Bonnet Theory with Torsion</a></h3>
-                        <p class="paper-authors">Z. Hu, Z. Gao, <b class="me">H. Sun</b>, C. Chen, X. Yang</p>
-                        <p class="paper-venue mono">arXiv:2403.07250</p>
-                        <details class="cites">
-                            <summary class="mono">Cited by 1</summary>
-                            <ol>
-                                <li><a href="https://inspirehep.net/literature/2966411" target="_blank" rel="noopener noreferrer">Hitchhiker's Guide to the Swampland: The Cosmologist's Handbook to the string-theoretical Swampland Programme</a> <span class="mono">INSPIRE-HEP · K. Lehnert, 2025</span></li>
-                            </ol>
-                        </details>
-                    </div>
-                    <div class="paper-actions mono">
-                        <a href="https://arxiv.org/abs/2403.07250" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a>
-                        <a href="https://inspirehep.net/literature?q=arxiv:2403.07250" target="_blank" rel="noopener noreferrer">INSPIRE <span aria-hidden="true">↗</span></a>
-                        <button type="button" class="copy-cite">Copy citation</button>
-                    </div>
-                </li>
-
-                <li class="paper" data-cite="Sun, H. (2023). Machine Learning Refinements to Metallicity-Dependent Isotopic Abundances. Macalester Journal of Physics and Astronomy, 11(1), Article 14.">
-                    <div class="paper-year mono"><b>2023</b><span>Journal · sole author</span></div>
-                    <div class="paper-main">
-                        <h3 class="paper-title"><a href="https://digitalcommons.macalester.edu/mjpa/vol11/iss1/14" target="_blank" rel="noopener noreferrer">Machine Learning Refinements to Metallicity-Dependent Isotopic Abundances</a></h3>
-                        <p class="paper-authors"><b class="me">H. Sun</b></p>
-                        <p class="paper-venue mono">Macalester Journal of Physics and Astronomy 11 (1), Article 14 · arXiv:2403.02678</p>
-                        <details class="cites">
-                            <summary class="mono">Cited by 1</summary>
-                            <ol>
-                                <li><a href="https://doi.org/10.3389/fspas.2024.1494439" target="_blank" rel="noopener noreferrer">Machine learning opportunities for nucleosynthesis studies</a> <span class="mono">Google Scholar · OpenAlex</span></li>
-                            </ol>
-                        </details>
-                    </div>
-                    <div class="paper-actions mono">
-                        <a href="https://digitalcommons.macalester.edu/mjpa/vol11/iss1/14" target="_blank" rel="noopener noreferrer">Journal <span aria-hidden="true">↗</span></a>
-                        <a href="https://arxiv.org/abs/2403.02678" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a>
-                        <button type="button" class="copy-cite">Copy citation</button>
-                    </div>
-                </li>
-            </ol>
-
-            <!-- citation ledger -->
-            <div class="sub">
-                <div class="sub-head">
-                    <h3 class="mono">Citation ledger</h3>
-                    <p>Citing works reconciled across Google Scholar, INSPIRE-HEP and OpenAlex. Rows seen in more than one index are merged.</p>
                 </div>
-                <div class="ledger-filters mono" role="group" aria-label="Filter citing works by index">
-                    <button type="button" data-src="all" aria-pressed="true">All <span>5</span></button>
-                    <button type="button" data-src="google" aria-pressed="false">Google Scholar <span>2</span></button>
-                    <button type="button" data-src="inspire" aria-pressed="false">INSPIRE-HEP <span>3</span></button>
-                    <button type="button" data-src="openalex" aria-pressed="false">OpenAlex <span>2</span></button>
-                    <button type="button" data-src="overlap" aria-pressed="false">In 2+ indexes <span>2</span></button>
-                </div>
-                <div class="ledger-wrap">
-                    <table class="ledger">
-                        <thead class="mono">
-                            <tr><th scope="col">Citing work</th><th scope="col">Year</th><th scope="col">Indexes</th><th scope="col"><span class="sr">Link</span></th></tr>
-                        </thead>
-                        <tbody>
-                            <tr data-src="inspire"><td>21 cm Power Spectrum Analysis of North Celestial Pole Observations with the Tianlai Dish Pathfinder Array</td><td class="mono">2026</td><td class="mono"><span class="idx">INSPIRE</span></td><td class="mono"><a href="https://inspirehep.net/literature/3144845" target="_blank" rel="noopener noreferrer">Record <span aria-hidden="true">↗</span></a></td></tr>
-                            <tr data-src="openalex"><td>Probing the 3D Structures of Supernovae through IR Signatures of CO and SiO</td><td class="mono">2026</td><td class="mono"><span class="idx">OpenAlex</span></td><td class="mono"><a href="https://openalex.org/W7162032482" target="_blank" rel="noopener noreferrer">Record <span aria-hidden="true">↗</span></a></td></tr>
-                            <tr data-src="google inspire"><td>Impact of initial mass function on the chemical evolution of high-redshift galaxies</td><td class="mono">2025</td><td class="mono"><span class="idx">Scholar</span><span class="idx">INSPIRE</span></td><td class="mono"><a href="https://inspirehep.net/literature/2931589" target="_blank" rel="noopener noreferrer">Record <span aria-hidden="true">↗</span></a></td></tr>
-                            <tr data-src="inspire"><td>Hitchhiker's Guide to the Swampland: The Cosmologist's Handbook to the string-theoretical Swampland Programme</td><td class="mono">2025</td><td class="mono"><span class="idx">INSPIRE</span></td><td class="mono"><a href="https://inspirehep.net/literature/2966411" target="_blank" rel="noopener noreferrer">Record <span aria-hidden="true">↗</span></a></td></tr>
-                            <tr data-src="google openalex"><td>Machine learning opportunities for nucleosynthesis studies</td><td class="mono">2024</td><td class="mono"><span class="idx">Scholar</span><span class="idx">OpenAlex</span></td><td class="mono"><a href="https://doi.org/10.3389/fspas.2024.1494439" target="_blank" rel="noopener noreferrer">Record <span aria-hidden="true">↗</span></a></td></tr>
-                        </tbody>
-                    </table>
-                    <p class="empty mono" id="ledgerEmpty" hidden>No citing works in this index yet. Choose All to see every record.</p>
-                </div>
-            </div>
+            </section>
 
-            <!-- talks -->
-            <div class="sub">
-                <div class="sub-head">
-                    <h3 class="mono">Selected talks &amp; posters</h3>
-                    <p>Six presentations, 2022 to 2026.</p>
-                </div>
-                <ol class="talks">
-                    <li><span class="mono t-date">Mar 2026</span><span class="t-title">AoE Mini-Symposium 2026</span><span class="t-place">Hong Kong SAR, China</span><span class="mono t-kind is-talk">Talk</span></li>
-                    <li><span class="mono t-date">Nov 2024</span><span class="t-title">Brown University Department of Physics Annual Poster Session</span><span class="t-place">Providence, RI, USA</span><span class="mono t-kind">Poster</span></li>
-                    <li><span class="mono t-date">Apr 2024</span><span class="t-title">APS April Meeting 2024</span><span class="t-place">Sacramento, CA, USA</span><span class="mono t-kind">Poster</span></li>
-                    <li><span class="mono t-date">Mar 2024</span><span class="t-title">APS March Meeting 2024</span><span class="t-place">Minneapolis, MN, USA</span><span class="mono t-kind">Poster</span></li>
-                    <li><span class="mono t-date">Aug 2023</span><span class="t-title">Solar Physics Division Annual Meeting (AAS)</span><span class="t-place">Minneapolis, MN, USA</span><span class="mono t-kind">Poster</span></li>
-                    <li><span class="mono t-date">Sep 2022</span><span class="t-title">Macalester Showcase of Summer Creative Endeavors, Research and Scholarship</span><span class="t-place">St. Paul, MN, USA</span><span class="mono t-kind">Poster</span></li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- ============ § 04 PATH ============ -->
-        <section class="sec path wrap" id="path" aria-labelledby="path-title">
-            <div class="sec-head">
-                <div class="rule"></div>
-                <p class="sec-num mono">§ 04 · Education &amp; teaching</p>
-                <h2 class="sec-title split" id="path-title">
-                    <span class="m"><span>A <em>trajectory</em><i class="dot">.</i></span></span>
-                </h2>
-                <p class="sec-dek">Three detector layers so far: Minnesota, Rhode Island, Hong Kong. The track is still going.</p>
-            </div>
-
-            <div class="path-grid">
-                <figure class="path-fig" aria-hidden="true">
-                    <svg id="pathSvg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet">
-                        <g class="layers">
-                            <path class="band" d="M60 390 A150 150 0 0 1 210 540"/>
-                            <path class="arc" d="M60 390 A150 150 0 0 1 210 540"/>
-                            <path class="band" d="M60 250 A290 290 0 0 1 350 540"/>
-                            <path class="arc" d="M60 250 A290 290 0 0 1 350 540"/>
-                            <path class="band" d="M60 110 A430 430 0 0 1 490 540"/>
-                            <path class="arc" d="M60 110 A430 430 0 0 1 490 540"/>
-                            <text x="70" y="380">MACALESTER</text>
-                            <text x="70" y="240">BROWN</text>
-                            <text x="70" y="100">HKUST · ATLAS</text>
-                        </g>
-                        <path class="axis" d="M60 540 H590 M60 540 V40"/>
-                        <text class="ip" x="68" y="566">2019</text>
-                        <path id="pathTrack" class="track" d="M60 540 C 170 470, 300 380, 420 250 S 560 70, 585 45"/>
-                        <text class="end" x="592" y="30" text-anchor="end">2028</text>
-                        <g class="hit" data-r="150"><circle r="7"/><text y="-17" text-anchor="middle">1</text></g>
-                        <g class="hit" data-r="290"><circle r="7"/><text y="-17" text-anchor="middle">2</text></g>
-                        <g class="hit" data-r="430"><circle r="7"/><text y="-17" text-anchor="middle">3</text></g>
-                        <circle class="ip-dot" cx="60" cy="540" r="5"/>
-                    </svg>
-                </figure>
-
-                <ol class="edu">
-                    <li class="edu-item">
-                        <p class="edu-n">3</p>
-                        <div>
-                            <p class="mono edu-when"><span class="now">2025 to 2028, expected</span></p>
-                            <h3>Ph.D. in Physics</h3>
-                            <p class="edu-where">Hong Kong University of Science and Technology</p>
-                            <p class="edu-note">Experimental particle physics with ATLAS under Prof. Kirill Prokofiev. Hong Kong PhD Fellowship Scheme; Redbird Scholarship.</p>
-                        </div>
-                    </li>
-                    <li class="edu-item">
-                        <p class="edu-n">2</p>
-                        <div>
-                            <p class="mono edu-when">2023 to 2025 · GPA 3.83 / 4.00</p>
-                            <h3>M.S. in Physics</h3>
-                            <p class="edu-where">Brown University · Providence, RI</p>
-                            <p class="edu-note">Neural-network jet calibration with Dr. Jennifer Roloff.</p>
-                        </div>
-                    </li>
-                    <li class="edu-item">
-                        <p class="edu-n">1</p>
-                        <div>
-                            <p class="mono edu-when">2019 to 2023 · GPA 3.92 / 4.00</p>
-                            <h3>B.A. in Physics &amp; Mathematics</h3>
-                            <p class="edu-where">Macalester College · St. Paul, MN</p>
-                            <p class="edu-note">Physics Honors Program; Turck Presidential Scholarship, four times; Dean's List every semester.</p>
-                        </div>
-                    </li>
-                </ol>
-            </div>
-
-            <div class="cols3">
-                <div class="col">
-                    <h3 class="mono">Teaching</h3>
-                    <dl class="courses">
-                        <dt>Teaching assistant · HKUST</dt>
-                        <dd><span>PHYS 4191 Physics Capstone Project</span><span class="mono">F25</span></dd>
-                        <dt>Grader · Brown</dt>
-                        <dd><span>PHYS 1420 Advanced Quantum Mechanics</span><span class="mono">S25</span></dd>
-                        <dd><span>PHYS 0050 Foundations of Mechanics</span><span class="mono">F24</span></dd>
-                        <dt>Grader · Macalester</dt>
-                        <dd><span>PHYS 227 Principles of Physics II</span><span class="mono">F22</span></dd>
-                        <dt>Preceptor · Macalester</dt>
-                        <dd><span>MATH 471 Topology</span><span class="mono">S23</span></dd>
-                        <dd><span>PHYS 127 Introductory Physics II</span><span class="mono">S22</span></dd>
-                        <dd><span>PHYS 126 Introductory Physics I</span><span class="mono">S22</span></dd>
-                        <dd><span>PHYS 227 Principles of Physics II</span><span class="mono">F21</span></dd>
-                        <dd><span>PHYS 226 Principles of Physics I</span><span class="mono">F21</span></dd>
-                    </dl>
-                </div>
-
-                <div class="col">
-                    <h3 class="mono">Honors &amp; awards</h3>
-                    <ul class="plain">
-                        <li><b>Hong Kong PhD Fellowship Scheme</b><span class="mono">Doctoral</span></li>
-                        <li><b>Redbird Scholarship</b><span class="mono">Doctoral</span></li>
-                        <li><b>Physics Honors Program</b><span class="mono">Macalester</span></li>
-                        <li><b>Turck Presidential Scholarship ×4</b><span class="mono">Macalester</span></li>
-                        <li><b>Dean's List, every semester</b><span class="mono">Macalester</span></li>
-                    </ul>
-                </div>
-
-                <div class="col">
-                    <h3 class="mono">Toolkit</h3>
-                    <dl class="kit">
-                        <dt class="mono">Physics software</dt><dd>Athena, MadGraph, Pythia, Salt</dd>
-                        <dt class="mono">ML &amp; computing</dt><dd>TensorFlow, Jupyter, Google Colab, Mathematica</dd>
-                        <dt class="mono">Languages</dt><dd>Python, Java, JavaScript, R</dd>
-                        <dt class="mono">Environment</dt><dd>Linux, LaTeX, Windows, Microsoft Office</dd>
-                        <dt class="mono">Spoken</dt><dd>Mandarin (native), English (fluent), Spanish (fluent)</dd>
-                    </dl>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ § 05 CONTACT ============ -->
-        <section class="sec contact wrap" id="contact" aria-labelledby="contact-title">
-            <div class="rule"></div>
-            <p class="sec-num mono">§ 05 · Contact</p>
-            <h2 class="contact-big split" id="contact-title">
-                <span class="m"><span>Let's talk</span></span>
-                <span class="m"><span><em>physics</em><i class="dot">.</i></span></span>
-            </h2>
-
-            <div class="contact-grid">
-                <div class="contact-mail">
-                    <a href="mailto:hsunbl@connect.ust.hk">hsunbl@connect.ust.hk</a>
-                    <button type="button" class="copy-mail mono" data-mail="hsunbl@connect.ust.hk">Copy</button>
-                    <p class="mono alt">Also <a href="mailto:haoxuansun0616@gmail.com">haoxuansun0616@gmail.com</a></p>
-                </div>
-
-                <ul class="links mono">
-                    <li><a href="https://scholar.google.com/citations?hl=en&amp;user=hYP0soIAAAAJ" target="_blank" rel="noopener noreferrer"><span>Google Scholar</span><span class="h">profile</span><span class="arr" aria-hidden="true">↗</span></a></li>
-                    <li><a href="https://inspirehep.net/authors/2957887" target="_blank" rel="noopener noreferrer"><span>INSPIRE-HEP</span><span class="h">author record</span><span class="arr" aria-hidden="true">↗</span></a></li>
-                    <li><a href="https://orcid.org/0009-0007-5390-7852" target="_blank" rel="noopener noreferrer"><span>ORCID</span><span class="h">0009-0007-5390-7852</span><span class="arr" aria-hidden="true">↗</span></a></li>
-                    <li><a href="https://github.com/FrankSun0616/" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="h">FrankSun0616</span><span class="arr" aria-hidden="true">↗</span></a></li>
-                    <li><a href="https://gitlab.cern.ch/haoxuan" target="_blank" rel="noopener noreferrer"><span>GitLab · CERN</span><span class="h">haoxuan</span><span class="arr" aria-hidden="true">↗</span></a></li>
-                    <li><a href="https://physics.hkust.edu.hk/people/sun-haoxuan" target="_blank" rel="noopener noreferrer"><span>HKUST Physics</span><span class="h">directory</span><span class="arr" aria-hidden="true">↗</span></a></li>
-                    <li><a href="Haoxuan_Sun_CV.pdf" download><span>Curriculum vitae</span><span class="h">PDF · Aug 2026</span><span class="arr" aria-hidden="true">↓</span></a></li>
+            <section class="work contact" id="contact" aria-labelledby="contact-title">
+                <h2 id="contact-title">Contact</h2>
+                <p class="mail"><a href="mailto:hsunbl@connect.ust.hk">hsunbl@connect.ust.hk</a> <button type="button" id="copyMail" class="button">Copy address</button></p>
+                <p>You can also write to <a href="mailto:haoxuansun0616@gmail.com">haoxuansun0616@gmail.com</a>. I am based in Hong Kong.</p>
+                <ul class="elsewhere">
+                    <li><a href="https://scholar.google.com/citations?hl=en&amp;user=hYP0soIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+                    <li><a href="https://inspirehep.net/authors/2957887" target="_blank" rel="noopener noreferrer">INSPIRE</a></li>
+                    <li><a href="https://orcid.org/0009-0007-5390-7852" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+                    <li><a href="https://github.com/FrankSun0616/" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a href="https://gitlab.cern.ch/haoxuan" target="_blank" rel="noopener noreferrer">CERN GitLab</a></li>
+                    <li><a href="https://physics.hkust.edu.hk/people/sun-haoxuan" target="_blank" rel="noopener noreferrer">HKUST Physics</a></li>
                 </ul>
-            </div>
-        </section>
+            </section>
+
+            <footer class="foot">
+                <p>Haoxuan (Frank) Sun, December 2026</p>
+                <p>The four figures are toy simulations. They use a <a href="https://github.com/FrankSun0616/FrankSun0616.github.io/blob/main/assets/physics.js" target="_blank" rel="noopener noreferrer">small event generator</a> written for this page and contain no ATLAS data.</p>
+            </footer>
+        </div>
     </main>
 
-    <footer class="foot wrap mono">
-        <span>© 2026 Haoxuan Sun</span>
-        <span>The event display and mass spectrum are schematic toy simulations for illustration. They are not ATLAS data.</span>
-        <span>Updated Sep 2026</span>
-    </footer>
-
-    <dialog class="palette" id="palette" aria-label="Navigate">
-        <form method="dialog" class="pal-head">
-            <input class="pal-input" id="palInput" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" placeholder="Jump to a section, paper or link…" aria-label="Search sections, papers and links" autocomplete="off" spellcheck="false">
-            <button class="pal-close mono" value="close" aria-label="Close">Esc</button>
+    <dialog class="finder" id="finder" aria-label="Search this site">
+        <form method="dialog">
+            <input id="finderInput" type="text" role="combobox" aria-expanded="true" aria-controls="finderList" aria-autocomplete="list" aria-label="Search this site" placeholder="Search sections, papers and links" autocomplete="off" spellcheck="false">
+            <button value="close">Close</button>
         </form>
-        <ul class="pal-list" id="palList" role="listbox" aria-label="Results"></ul>
-        <p class="pal-foot mono">↑↓ to move · ↵ to open · Esc to close</p>
+        <ul id="finderList" role="listbox" aria-label="Results"></ul>
     </dialog>
 
-    <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+    <div class="toast" id="toast" role="status"></div>
 
+    <script src="assets/physics.js" defer></script>
+    <script src="assets/display.js" defer></script>
+    <script src="assets/figures.js" defer></script>
     <script src="assets/site.js" defer></script>
 </body>
 </html>
